@@ -1,0 +1,105 @@
+\chapter{Communication}
+\label{chapter:coms}
+\section{Serial and CAN}
+        One of the most important features of this circuit board is the communication with the rest of the boat. This will enable better decision making relating to the energy budget. Also, it will be easier to detect broken or malfunctioning solar panels or human errors such as bad or forgotten connections.
+
+        The main communication protocol is \ac{can}. This is the \ac{tsb} standard protocol and is widely used in the automotive industry due to its high robustness. The protocol was developed by Bosch in 1986 to let microcontrollers and devices talk to each other without a central host computer. 
+        
+        From a hardware point of view, \ac{can} uses a bus instead of wire to wire communication. It also uses twisted wires (\ac{can} High and \ac{can} Low) to reduce electrical noise. From a software point of view, it uses an error checking system (CRC) ensuring reliability.
+
+        For \ac{tsb} electrical system, it was developed a \ac{can} protocol on top of the standard \ac{can} communication. Each message is structured as shown in Figure~\ref{fig:can_protocol} following the \ac{can} 2.0A standard.
+        
+        \begin{figure}[!ht]
+            \centering
+            \includegraphics[width=0.85\textwidth]{Images/Implementation/CAN protocol.png}
+            \caption{CAN protocol structure.}
+            \label{fig:can_protocol}
+        \end{figure}
+        
+        The 11 bits marked in green (Arbitration Field) can be used by each protocol differently. Usually, it is used to send priority bits, device ID and message ID. In the current vessel (\ac{sg01}), the priority bits were removed and used to increase the number of devices on the bus. With the current structure, represented in Table~\ref{tab:Arbitration Field}, the protocol supports up to 32 devices, each with 64 messages. 
+
+        \begin{table}[!ht]
+            \caption{\ac{tsb} CAN messages arbitration field.}
+            \centering
+            \begin{tabular}{|c|c|}
+            \hline
+            Message ID & Device ID \\
+            \hline
+            6 bits & 5 bits \\
+            \hline
+            \end{tabular}
+            \label{tab:Arbitration Field}
+        \end{table}
+
+        In the Control field, the first bit indicates whether to use Extended IDs, and the next bit is reserved. The yellow field is called Data Length Code (DLC) and is where the length of the data is defined. The maximum length is 8 bytes. Then there is the Data field (represented in red). 
+
+        The rest of the fields are treated by the \ac{can} library which is an adaptation of the open source library called \texttt{STM32\_CAN} by pazi88.
+
+        For the \ac{mppt} it was defined an ID structure, where the device ID is maintained intact, and Message ID is divided in two. The 3 most significant bits represent the \ac{mppt} number from 0 to 7, and the remaining bits identify the messages. This structure provides enough message IDs for each \ac{mppt} as well as not occupying a lot of Device IDs. Table~\ref{tab:mppt_message_ids} shows an example of the corresponding IDs when the Device ID is 0x0D (default ID).
+
+        \begin{table}[!ht]
+            \caption{CAN IDs for each MPPT number and message.}
+            \centering
+            \begin{tabular}{|c|c|c|c|c|}
+                \hline
+                \textbf{MPPT Number} & \textbf{MSG:MPPT\_bat} & \textbf{MSG:MPPT\_pv} & \textbf{MSG:MPPT\_aux1} & \textbf{MSG:MPPT\_aux2} \\
+                \hline
+                \textbf{0} & \texttt{0x00D} & \texttt{0x02D} & \texttt{0x04D} & \texttt{0x06D} \\
+                \hline
+                \textbf{1} & \texttt{0x10D} & \texttt{0x12D} & \texttt{0x14D} & \texttt{0x16D} \\
+                \hline
+                \textbf{2} & \texttt{0x20D} & \texttt{0x22D} & \texttt{0x24D} & \texttt{0x26D} \\
+                \hline
+                \textbf{3} & \texttt{0x30D} & \texttt{0x32D} & \texttt{0x34D} & \texttt{0x36D} \\
+                \hline
+                \textbf{4} & \texttt{0x40D} & \texttt{0x42D} & \texttt{0x44D} & \texttt{0x46D} \\
+                \hline
+                \textbf{5} & \texttt{0x50D} & \texttt{0x52D} & \texttt{0x54D} & \texttt{0x56D} \\
+                \hline
+                \textbf{6} & \texttt{0x60D} & \texttt{0x62D} & \texttt{0x64D} & \texttt{0x66D} \\
+                \hline
+                \textbf{7} & \texttt{0x70D} & \texttt{0x72D} & \texttt{0x74D} & \texttt{0x76D} \\
+                \hline
+            \end{tabular}
+            \label{tab:mppt_message_ids}
+        \end{table}
+
+        The Device ID can be configured/changed via \ac{gui} however, the logic is maintained.
+
+        The CAN protocol is excellent for communication between boards, however, it is not the most practical protocol for configuration because the \ac{can} IDs can change between vessels and imply the use of an external hardware to communicate between the board and a computer.
+
+        In contrast, serial communication is done by just connecting a cable to the board, and since the protocol is only used for configuration and data analysis, it can be the same forever, and if it needs to be changed, it does not depend on any vessel. 
+
+        There is no default protocol to send data over serial, however, during the \ac{bms} thesis a serial protocol was created by the team and will serve has based for this project. Unfortunately, the firmware library is not compatible with STMs, so it was created from scratch.
+
+        The protocol uses the structure defined in Table~\ref{tab:serial_message_format}. It begins with the Start Byte, which is defined as 0xAC, followed by the device ID, which defines the source of the message, and the message ID, defining what message the device is sending, the data length, the data, the checksum byte, and the end byte (0xAD) marking the end of the message.
+
+        \begin{table}[!h]
+            \centering
+            \caption{\ac{tsb} Serial messages format.}
+            \label{tab:serial_message_format}
+            \begin{tabular}{|c|c|c|c|c|c|c|}
+                \hline
+                \textbf{Start} & \textbf{Device ID} & \textbf{MSG ID} & \textbf{LEN} & \textbf{Data} & \textbf{Checksum} & \textbf{END} \\ \hline
+                1 Byte & 1 Byte & 1 Byte & 1 Byte & 8 Bytes & 1 Byte & 1 Byte \\ \hline
+            \end{tabular}
+        \end{table}
+        
+        Similar to the CAN protocol, for each message, a Message ID was defined respecting the same logic. This ID, alongside with the Device ID and length, is initialized at the beginning of the code, the rest of the variables are handled by the library, except the data field which is changed before sending any message.
+        
+        The Data of each message is structured in the same way as in \ac{can} protocol however it was added 4 messages for configuration. These messages enable the change of current limits, voltage limits, \ac{mppt} parameters, \ac{can} settings and CC-CV targets.
+        
+
+\section{EEPROM emulation}
+        To save the configuration received from the serial protocol, a library was used that emulates an EEPROM, which is a type of non-volatile memory that retains its contents after power down. EEPROMs have been used for many years in a wide range of devices to store settings, calibration data, and backups. In this project, no external EEPROM was added to the board, and the \ac{mcu} does not include one internally. However, the library can use internal flash memory, which is normally reserved for the flashed code, to store data, thereby emulating EEPROM behavior.
+
+        The main disadvantages of this approach are limited storage capacity and reduced write endurance compared with a dedicated EEPROM. The STM32 internal flash can typically withstand on the order of 10000 erase cycles per page, whereas external EEPROM devices often support roughly one/two orders of magnitude more. Even so, this is not a practical limitation in this application. Configuration data is stored as a small set of 16-bit variables, and each save operation appends new records to flash rather than overwriting the previous value in place. Each page can hold 252 variables. For this project, a full board configuration requires 13 write operations, therefore, one flash page can hold many configuration updates before it becomes full and must be erased. Furthermore, the emulation is configured to use ten flash pages, with wear leveling implemented through page transfer and cleanup. When a page is full, the latest values are copied to another page and the old page is erased. This distributes erase cycles across multiple pages and extends the effective lifetime of the memory.
+
+        In conclusion, neither storage capacity nor endurance is expected to be a problem for this project. Under the current configuration, a complete configuration upload would need to be performed hundreds of thousands of times before the theoretical endurance limit of a flash page is reached, which is far beyond the expected use case of occasional configuration updates over serial.
+
+        Since the emulated EEPROM shares the same physical flash as the firmware, care must be taken to ensure that program code is never placed in the reserved EEPROM region. This was achieved by modifying the linker script, which defines the memory map used during the build process. The length of the program flash region was reduced so that firmware is linked only below the first address saved for EEPROM emulation.
+
+        Two additional mechanisms were implemented to protect the emulated EEPROM from accidental corruption. The first is a magic word that is written to the first address of each page. This is a fixed 16-bit signature that indicates that the page was written by valid firmware rather than left as uninitialized or partially erased flash. The second is a validation process. Each variable is only considered valid if it is within the specified range.
+
+
+  

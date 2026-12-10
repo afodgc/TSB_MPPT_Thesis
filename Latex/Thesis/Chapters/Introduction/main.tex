@@ -27,7 +27,7 @@ In 2015, \ac{tsb} was created with the goal of designing and building solar powe
 
 \begin{figure} [!ht]
     \centering
-    \includegraphics[width= 0.9\textwidth]{Images/Intoduction/TSB_vessels.pdf}
+    \includegraphics[width= 1\textwidth]{Images/Intoduction/TSB_vessels.pdf}
     \qquad
     \caption{TSB vessels to date.}
     \label{fig:TSB vessels}
@@ -35,7 +35,7 @@ In 2015, \ac{tsb} was created with the goal of designing and building solar powe
 
 All these prototypes used solar energy to maximize their range and efficiency. In the first years, the energy produced was small, and the whole system was built using \ac{cots} components. However, since the beginning of the \ac{tsb} project, the team has maintained the spirit of innovation, and the desire to develop all the systems in-house has been present. In previous years, the team has built its own batteries, telemetry systems, flight controllers, fuel cell controllers, etc. This trend has continued through master's thesis projects, which have contributed to the development of increasingly complex systems, including a \ac{bms}, a dual-motor system, a Marine Propulsion System, and an \ac{mppt} charger.
 
-In 2020, the team started to build its own solar panels for São Rafael 03. To increase performance and the amount of information acquired by the solar panels' operation, in the same year,  there was the first attempt to do a \ac{mppt} charger. This was the first step to achieve a fully functional prototype. The result was a working \ac{mppt} charger that was never implemented on any vessel because components constantly burned out, making it unreliable. Additionally, the project is outdated in its components and firmware and lacks configurability.
+In 2020, the team started to build its own solar panels for São Rafael 03. To increase performance and the amount of information acquired by the solar panels' operation, in the same year,  there was the first attempt to do an \ac{mppt} charger. This was the first step to achieve a fully functional prototype. The result was a working \ac{mppt} charger that was never implemented on any vessel because components constantly burned out, making it unreliable. Additionally, the project is outdated in its components and firmware and lacks configurability.
 
 
 The \ac{mppt} charger is a fundamental subsystem in photovoltaic energy systems, responsible for maximizing the power extracted from solar panels by ensuring continuous operation at the \ac{mpp}. A \ac{mppt} charger is typically a power converter that continuously monitors the voltage and current produced by the photovoltaic modules and adjusts their electrical operating point accordingly. By dynamically regulating these operating parameters, the \ac{mppt} algorithm compensates for variations in environmental conditions such as solar irradiance and temperature, which shift the \ac{mpp} over time. As a result, the photovoltaic system can operate more efficiently and deliver maximum available power under changing conditions~\cite{Comparative_study_MPPT_algorithms_2000}.
@@ -46,7 +46,7 @@ Now, in the 2025/26 season, the relevance of the solar system decreased with our
 
 \section{Objectives} 
 
-This project aims to design and implement a \ac{mppt} charger for the solar panels used in the \ac{tsb} vessels. The \ac{mppt} charger converts the energy produced by the solar panel as efficiently as possible using a quality \acs{dc}-\acs{dc} converter and \ac{mppt} algorithms.
+This project aims to design and implement an \ac{mppt} charger for the solar panels used in the \ac{tsb} vessels. The \ac{mppt} charger converts the energy produced by the solar panel as efficiently as possible using a quality \acs{dc}-\acs{dc} converter and \ac{mppt} algorithms.
 
 The main objectives of this project are:
 
@@ -91,7 +91,7 @@ During the research and development of the project, these objectives were transl
 
 By achieving these objectives, the project contributes to a more efficient solar system by maximizing the energy received from the solar panels and increasing the data available for performance tracking of the \ac{mppt} and solar panel. This data can be used to later improve the energy efficiency of the \ac{mppt} and draw conclusions about the manufacturing quality of the solar panels built by \ac{tsb} members. A low-cost, efficient, and versatile \ac{mppt} solution can also provide long-term cost savings for the team, as the same design could be used across a variety of vessels.
 
-In the context of \ac{tsb}, such complex projects with high scientific rigor that involve simulations, \ac{pcb} design, laboratory tests, and field tests are only possible in a master's thesis. So, for \ac{tsb}, the main objective is to increase the team's knowledge of this subject by increasing the documentation about it. Also, due to a drastic event by another team (Sunflare Solarteam), which burned all their \acp{mppt} during the competition, the security of this system is the main concern.
+In the context of \ac{tsb}, such complex projects with high scientific rigor that involve simulations, \ac{pcb} design, laboratory tests, and field tests are only possible in a master's thesis. So, for \ac{tsb}, the main objective is to increase the team's knowledge of this subject by increasing the documentation about it. Also, due to a drastic event by another team (Sunflare Solarteam), which burned all their \acp{mppt} during the competition, the safety of this system is the main concern.
 
 
 
@@ -108,9 +108,9 @@ This document is organized into seven chapters:
 
     \item \textbf{Chapter~\ref{chap:imp}} (Implementation) presents the implementation of the developed \ac{mppt} charger. The design of the synchronous boost converter, the selection of the processing unit and sensors, and the firmware architecture are described, including the charging state machine and communication interfaces;
 
-    \item \textbf{Chapter~\ref{chap:sims}} (Simulations) reports the simulations used to validate the converter design and the \acs{mppt} algorithm. A photovoltaic cell model and the boost converter are simulated in LTspice, while an analytical power-loss model is developed in MATLAB to estimate the efficiency and the contribution of each component. Additionally, using MATLAB/Simulink, the algorithm speed and accuracy are tested ;
+    \item \textbf{Chapter~\ref{chap:sims}} (Simulations) reports the simulations used to validate the converter design and the \acs{mppt} algorithm. A photovoltaic cell model and the boost converter are simulated in LTspice, while an analytical power-loss model is developed in MATLAB to estimate the efficiency and the contribution of each component. Additionally, using MATLAB/Simulink, the algorithm speed and accuracy are tested;
 
-    \item \textbf{Chapter~\ref{chap:lab_res}} (EXperimental validation) presents the experimental validation of the prototype. Three hardware iterations are assembled and tested in the laboratory, covering sensing accuracy, converter efficiency, thermal behavior, \acs{mppt} tracking performance, and field tests;
+    \item \textbf{Chapter~\ref{chap:lab_res}} (Experimental validation) presents the experimental validation of the prototype. Three hardware iterations are assembled and tested in the laboratory, covering sensing accuracy, converter efficiency, thermal behavior, \acs{mppt} tracking performance, and field tests;
 
     \item \textbf{Chapter~\ref{chap:Conclusion}} (Conclusions) summarizes the main conclusions of this work and identifies directions for future development.
 \end{itemize}

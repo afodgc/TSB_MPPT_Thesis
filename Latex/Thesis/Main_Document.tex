@@ -50,6 +50,14 @@
 % \cleardoublepage
 
 % -----------------------------------------------------------------------------
+% PAGE NUMBERING FOR INDEXING MATTER in ROMAN
+\pagenumbering{roman}
+\thispagestyle{fancy}
+\baselineskip 18pt % line spacing: -12pt for single spacing
+%               -18pt for 1 1/2 spacing
+%               -24pt for double spacing 
+% -----------------------------------------------------------------------------
+% -----------------------------------------------------------------------------
 
 I declare that this document is an original work of my own authorship and that it fulfills all the requirements of the Code of Conduct and Good Practices of the Universidade de Lisboa.
 
@@ -64,7 +72,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 \clearpage
 
 % -----------------------------------------------------------------------------
-\pdfbookmark[-2]{Acknowledgments}{Acknowledgments}
+\pdfbookmark[0]{Acknowledgments}{Acknowledgments}
 \begin{acknowledgments}
 	First, I would like to thank Técnico Solar Boat for all the support during my master's thesis and during the 3 years that I have been on the team. Without them, this thesis would not even be an option. 
 	
@@ -76,16 +84,10 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 
 \end{acknowledgments}
 
-% -----------------------------------------------------------------------------
-% PAGE NUMBERING FOR INDEXING MATTER in ROMAN
-\setcounter{page}{1} \pagenumbering{roman}
-\baselineskip 18pt % line spacing: -12pt for single spacing
-%               -18pt for 1 1/2 spacing
-%               -24pt for double spacing
-% -----------------------------------------------------------------------------
+
 % -----------------------------------------------------------------------------
 % THE ABSTRACT
-\pdfbookmark[-1]{Abstract}{Abstract}
+% \pdfbookmark[-1]{Abstract}{Abstract}
 \begin{abstract}
 	\input{./Chapters/Abstract/EN-Abstract}
 	% \input{./Chapters/Abstract/EN-KeyWords.tex}
@@ -98,7 +100,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 
 % O RESUMO
 \acresetall
-\pdfbookmark[0]{Resumo}{Resumo}
+% \pdfbookmark[0]{Resumo}{Resumo}
 \begin{resumo}
   \input{./Chapters/Abstract/PT-Resumo.tex}
 \end{resumo}
@@ -110,7 +112,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 
 % -----------------------------------------------------------------------------
 % This is required for the Fancy Chapters with minitoc
-\dominitoc
+%\dominitoc
 %\dominilof
 %\dominilot
 
@@ -127,7 +129,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 \renewcommand{\baselinestretch}{1.5}
 % -----------------------------------------------------------------------------
 %                                List of Figures
-\pdfbookmark[1]{List of Figures}{lof}
+\pdfbookmark[0]{List of Figures}{lof}
 \listoffigures
 \cleardoublepage
 
@@ -138,7 +140,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 %    \let\cleardoublepage\relax
 %
 %                               List of Tables
-\pdfbookmark[1]{List of Tables}{lot}
+\pdfbookmark[0]{List of Tables}{lot}
 \listoftables
 % If Printing on DOUBLE SIDED pages, the second page should be white.
 % Otherwise, comment the following command:
@@ -149,7 +151,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 %                             List of Algorithms
 % If not used, comments the lines!
 % Requires packages algorithmic, algorithm
-%\pdfbookmark[1]{List of Algorithms}{loa}
+%\pdfbookmark[0]{List of Algorithms}{loa}
 %\listofalgorithms
 % If Printing on DOUBLE SIDED pages, the second page should be white.
 %\endgroup
@@ -159,12 +161,12 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 %                                Listings
 % If not used, comments the lines!
 % Requires packages listings
-%\pdfbookmark[1]{Listings}{lol}
+%\pdfbookmark[0]{Listings}{lol}
 %\lstlistoflistings
 %\cleardoublepage
 % -----------------------------------------------------------------------------
 %                             List of acronyms
-\pdfbookmark[1]{Acronyms}{loac}
+\pdfbookmark[0]{Acronyms}{loac}
 \chapter*{\tlangAcronyms}
 \input{Acronyms/Acronyms.tex}
 \cleardoublepage
@@ -269,11 +271,16 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 % HERE GO THE APPENDIXES IF REQUIRED
 % If not required just comment the blocks
 \appendix
+% \pdfbookmark[1]{Serial and CAN communication.}{appendix}
+\input{./Appendix/serial_can.tex}
 
-\pdfbookmark[1]{MPPT V1.2 Schematic}{appendix}
+% \pdfbookmark[1]{EEPROM emulation.}{appendix}
+\input{./Appendix/EEPROM.tex}
+
+% \pdfbookmark[1]{MPPT V1.2 Schematic}{appendix}
 \input{./Appendix/mppt_schematic.tex}
 
-\pdfbookmark[1]{Graphical User Interface}{appendix}
+% \pdfbookmark[1]{Graphical User Interface}{appendix}
 \input{./Appendix/app.tex}
 
 

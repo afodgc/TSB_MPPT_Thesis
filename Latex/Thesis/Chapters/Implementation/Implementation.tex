@@ -37,8 +37,12 @@ With equation \ref{eq:vl} and the fact that at the stationary state the average 
 \end{equation}
 
 Equation \ref{eq:duty} is one of the most important equations in boost converter design, as it defines the relationship between the input voltage, output voltage and duty cycle. As the duty cycle increases, the output voltage also increases, which is the main principle behind boost converters. For our use case, it is also important to analyze the relationship between the input and output current. Considering no power losses, it is possible to define the input current as follows:
+% \begin{equation}
+%     P_{in} = P_{out} \Leftrightarrow V_{in} \cdot I_{in} = V_{out} \cdot I_{out} \Leftrightarrow I_{in} = \frac{V_{out}}{V_{in}} \cdot I_{out} \Leftrightarrow I_{in} = \frac{I_{out}}{1-D}.
+% \end{equation}
+
 \begin{equation}
-    P_{in} = P_{out} \Leftrightarrow V_{in} \cdot I_{in} = V_{out} \cdot I_{out} \Leftrightarrow I_{in} = \frac{V_{out}}{V_{in}} \cdot I_{out} \Leftrightarrow I_{in} = \frac{I_{out}}{1-D}.
+    P_{in} = P_{out} \Leftrightarrow I_{in} = \frac{I_{out}}{1-D}.
 \end{equation}
 
 However, these equations are only valid for ideal components since they do not take into account the parasitic elements of the components, such as the inductor resistance, the drain-source resistance, and the voltage drop across the diode (there are other parasitic components that also affect performance). In a real boost converter, these parasitic elements will cause a voltage drop and therefore reduce the output voltage. 
@@ -69,7 +73,7 @@ In this case, at the stationary state, the average voltage across the inductor i
     \label{eq:vout2}
 \end{equation}
 
-Equation \ref{eq:vout2} shows the 3 causes of losses in a boost converter. The most significant is usually the voltage drop across the diode (typically 0.3~V to 0.7~V), which reduces the efficiency through a conduction loss of $V_d \cdot I_{out}$. This can be largely avoided by using a synchronous boost converter (Figure~\ref{fig:sync_boost}), which replaces the diode with a transistor working with a complementary PWM signal. In this case, the voltage drop is only $R_{DS,on} \cdot I$, which is usually below 0.1~V. Special attention must be taken to the PWM generation to prevent shoot-through (both transistors in conduction).
+Equation \ref{eq:vout2} shows the 3 causes of losses in a boost converter. The most significant is usually the voltage drop across the diode (typically 0.3~V to 0.7~V), which reduces the efficiency through a conduction loss of $V_d \cdot I_{out}$. This can be largely avoided by using a synchronous boost converter (Figure~\ref{fig:sync_boost}), which replaces the diode with a transistor working with a complementary PWM signal. In this case, the voltage drop is only $R_{DS(on)} \cdot I$, which is usually below 0.1~V. Special attention must be taken to the PWM generation to prevent shoot-through (both transistors in conduction).
 
 As for the transistor and inductor internal resistance, it cannot be removed entirely, so it must be taken into account when designing the boost converter. Therefore, it is important to select components with low internal resistance to minimize losses and increase converter efficiency.
 
@@ -98,10 +102,10 @@ Table~\ref{tab:pv_conditions} summarizes the solar panel properties at \ac{mppt}
         \hline
         Configuration & $V_{mppt}$ (V) & $I_{mppt}$ (A) & $P_{mppt}$ (W) & $V_{oc}$ (V) & $I_{sc}$ (A) \\
         \hline
-        40 cells & 24.68 & 6.05 & 149.31 & 29 & 6.374 \\
+        40 cells & 24.680 & 6.05 & 149.31 & 29.000 & 6.374 \\
         \rowcolor{light_green}
-        35 cells & 21.875 & 6.05 & 132.34 & 25.375 & 6.374 \\
-        20 cells & 12.34 & 6.05 & 74.66 & 14.5 & 6.374 \\
+        35 cells & 21.595 & 6.05 & 132.34 & 25.375 & 6.374 \\
+        20 cells & 12.340 & 6.05 & 74.66 & 14.500 & 6.374 \\
         \hline
     \end{tabular}
 \end{table}
@@ -182,14 +186,14 @@ Using the maximum battery voltage (50.4~V) and the maximum current ($I_{bat}+Mar
 This is a reference value, which would highly stress the components, generating heat, magnetic interference and high current ripples. Therefore, the calculation was repeated, this time with a ripple factor of 0.4, which is more reasonable. 
 
 \begin{equation}
-    L_{critical} = \frac{4}{27} \cdot \frac{50.4}{10 \cdot 0.4 \cdot 100 \times 10^{3}} = 18.66~\mu\mathrm{H}
+    L_{critical} = \frac{4}{27} \cdot \frac{50.4}{10 \cdot 0.4 \cdot 100 \times 10^{3}} = 18.67~\mu\mathrm{H}
 \end{equation}
 
 This means, that every inductor with higher inductance than $18.66~~\mu\mathrm{H}$ will have low ripple and operate in \ac{ccm}. As it is explained in the simulation section (Section~\ref{chap:sims}), a higher value will be beneficial to reduce current ripple and noise even further. For that reason, the final inductor value was defined as $68~\mu\mathrm{H}$.
 
 To select the appropriate inductor, the rated current and the saturation current must be taken into account. The rated current is the maximum current that the inductor can handle without overheating. In this case, the rated current must be higher than the maximum short-circuit current of the biggest solar panel configuration (40 cells in series), which is 6.374~A. Some margin must be added to this value, so the rated current must be higher than 10~A.
 
-The saturation current is the maximum current that the inductor can handle without saturating. When the inductor saturates, the inductance drops significantly, which can cause high current ripples and damage the components. Considering the Open circuit voltage of a 40 cells solar panel (worst case), the inductor ripple current is 4.26~A at 100\% duty cycle. Therefore, the saturation current must be:
+The saturation current is the maximum current that the inductor can handle without saturating. When the inductor saturates, the inductance drops significantly, which can cause high current ripples and damage the components. Considering the open circuit voltage of a 40 cells solar panel (worst case), the inductor ripple current is 4.26~A at 100\% duty cycle. Therefore, the saturation current must be:
 
 \begin{equation}
     I_{sat} > I_{in} + \frac{\Delta I_L}{2} = 6.374 + \frac{4.26}{2} = 8.50~A .
@@ -242,7 +246,7 @@ Additionally, it has a low \ac{esr} of only $10.3~\mathrm{m}\Omega$, a high self
         V_{rating} > MAX(V_{out}) + \Delta V_{out} = 50.4 + 0.1 = 50.5~V,
     \end{equation}
     \begin{equation}
-        I_{ripple} > \sqrt{\frac{I_{in}^2}{4} + \frac{\Delta I ^2}{12} \cdot (1-D)^2} = \sqrt{\frac{6.374^2}{4} + \frac{4.26 ^2}{12} \cdot (1-0)^2} = 3.42~A.
+        I_{ripple} > \sqrt{\frac{I_{in}^2}{4} + \frac{\Delta I ^2}{12} \cdot (1-D)} = \sqrt{\frac{6.374^2}{4} + \frac{4.26 ^2}{12} \cdot (1-0)} = 3.42~A.
     \end{equation}
 
     The ripple current in the output capacitor is much higher than in the input capacitor, and this results in an uncommon value for electrolytic capacitor ripple current. Therefore, instead of using a single capacitor, multiple capacitors in parallel will be used to achieve the desired current ripple rating.
@@ -280,7 +284,7 @@ The processing unit runs the \ac{mppt} algorithm, generates the PWM signals and 
 
         A \acf{mcu} typically consists of three fundamental components: a central processing unit (CPU), memory, and peripheral modules. The CPU executes program instructions and performs arithmetic and logical operations. Memory is generally divided into non-volatile memory (Flash) for program storage and volatile memory (SRAM) for data and runtime variables. Peripheral modules provide interfaces to the external environment and may include analog-to-digital converters (ADCs), timers, pulse-width modulation (PWM) units, communication interfaces (such as UART, SPI, I²C and \acs{can}), and general-purpose input/output (GPIO) ports. Integrating these components enables standalone operation without extensive external circuitry~\cite{ibm_microcontroller_2025}.
 
-        When selecting a \acs{mcu} for a specific application, the first factor to consider is to use an 8, 16, or 32 bit \acs{mcu}. For this application, a 16-bit \acs{mcu} would probably be sufficient, however to ensure future-proof and compatibility with other \ac{tsb} systems, the choice is for a 32-bit \ac{mcu}. Besides, nowadays, 32-bit \acp{mcu} are considered the industry standard since most embedded system \ac{red} effort is focused on 32-bit cores, and thus both architectures can achieve similar power consumption~\cite{embedded_upgrading_mcu_designs_2025}.
+        When selecting an \acs{mcu} for a specific application, the first factor to consider is to use an 8, 16, or 32 bit \acs{mcu}. For this application, a 16-bit \acs{mcu} would probably be sufficient, however to ensure future-proof and compatibility with other \ac{tsb} systems, the choice is for a 32-bit \ac{mcu}. Besides, nowadays, 32-bit \acp{mcu} are considered the industry standard since most embedded system \ac{red} effort is focused on 32-bit cores, and thus both architectures can achieve similar power consumption~\cite{embedded_upgrading_mcu_designs_2025}.
           There are two main architectures for 32-bit \acp{mcu}: AVR and ARM. Being the most widely used and most advanced architecture in the industry, ARM was chosen for this project~\cite{ampheo_fpga_vs_microcontroller_2025}. 
 
         STM32 is a family of \acp{mcu} that offers a wide range of solutions with different characteristics, making it suitable for various applications, including this project. \ac{tsb} uses this family of microcontrollers, so it will be the one used in this project to maintain the standard. 
@@ -302,13 +306,13 @@ The processing unit runs the \ac{mppt} algorithm, generates the PWM signals and 
         If there were no limitations, a microcontroller with a higher clock frequency would have been selected, increasing both PWM duty-cycle resolution and available computational power. Additionally, a device with native 16-bit ADCs would improve measurement accuracy and reduce quantization effects. Nevertheless, the STM32L476 provides sufficient performance and peripheral resources to meet this application's requirements.
 
     \subsection{Configuration}
-        Since the designed board is custom-made, there is no pre-configuration of the \ac{mcu} in use. In this particular case, the STM32 project needs to be configured in a STM32CubeMX, which is a tool that simplifies the configuration process. This tool is used to define the clock frequency, peripherals working frequency, pin mapping (GPIOs, ADCs, UART, CAN, etc.) and respective configuration, Interrupts, Timers, PWMs, etc. This tool generates a project based on C programming language with all drivers and configurations needed. These files serve as a base for firmware development and can be modified during the project.
+        Since the designed board is custom-made, there is no pre-configuration of the \ac{mcu} in use. In this particular case, the STM32 project needs to be configured in STM32CubeMX, which is a tool that simplifies the configuration process. This tool is used to define the clock frequency, peripherals working frequency, pin mapping (GPIOs, ADCs, UART, CAN, etc.) and respective configuration, Interrupts, Timers, PWMs, etc. This tool generates a project based on C programming language with all drivers and configurations needed. These files serve as a base for firmware development and can be modified during the project.
 
         As it is not feasible to describe all the configurations used, the following section focuses on those most relevant to the project.
 
         The \ac{mcu} runs at 80~MHz with an external 16~MHz ceramic resonator. This frequency is enough for the computational time and a minimal PWM resolution. It can be flashed using JTAG and it uses an Independent Watchdog (IWDG) time interrupt. The IWDG is a safety feature that resets the \ac{mcu} in case of a crash or infinite loops. It works by resetting the timer periodically in a specific part of the code, if the timer is not reset during a specified time period, the interrupt is triggered and the \ac{mcu} resets automatically.
 
-        As for timers, one timer was configured with 100~kHz for PWM and two pins were configured as complementary PWMs with a specific dead time. To prevent cross conduction (both transistors in conduction at the same time), the dead time was used as a safety feature too. The dead time is calculated using Formula~\ref{eq: dead time}, where the "value" must be in the range 0 to 255. 
+        As for timers, one timer was configured with 100~kHz for PWM and two pins were configured as complementary PWMs with a specific dead time. To prevent cross conduction (both transistors in conduction at the same time), the dead time was used as a safety feature too. The dead time is calculated using Formula~\ref{eq: dead time}, where the ``value" must be in the range 0 to 255. 
 
         \begin{equation}
             Dead Time = Value / F_{CLK}
@@ -330,7 +334,7 @@ The processing unit runs the \ac{mppt} algorithm, generates the PWM signals and 
         
         Another timer was configured to trigger every millisecond, and it is used to serve as task interrupts however, each task is called at different periods (always around milliseconds), which is implemented with counters and comparators.
 
-        The ADC can be configured in a variety of different ways, the scan mode which reads multiple inputs in sequence was chosen. This can be used with two data saving methods: poling and direct memory access (DMA). The polling is a blocking statement that waits for the ADC readings. The DMA method is non-blocking, it uses the DMA subsystem to store the ADC conversion directly in memory. In theory the DMA is better since it is non-blocking, but generated some unexpected behaviors, likely due to the lack of time between the ADC start and the DMA access. Therefore, the poling method was used resulting in a predictable behavior. To reduce the noise impact on ADC readings an average is made with all data acquired between each \ac{mppt} algorithm call. 
+        The ADC can be configured in a variety of different ways, the scan mode which reads multiple inputs in sequence was chosen. This can be used with two data saving methods: polling and direct memory access (DMA). The polling is a blocking statement that waits for the ADC readings. The DMA method is non-blocking, it uses the DMA subsystem to store the ADC conversion directly in memory. In theory the DMA is better since it is non-blocking, but generated some unexpected behaviors, likely due to the lack of time between the ADC start and the DMA access. Therefore, the polling method was used resulting in a predictable behavior. To reduce the noise impact on ADC readings an average is made with all data acquired between each \ac{mppt} algorithm call. 
 
 \section{Sensors} 
 The \ac{mppt} algorithm and the monitoring system rely on measurements of the electrical and environmental conditions of the system. This section describes the sensors used to measure the voltage and current at the converter's input and output, as well as the temperature and irradiance.
@@ -374,7 +378,7 @@ The \ac{mppt} algorithm and the monitoring system rely on measurements of the el
 
     The thermistor that measures the transistor temperature is also used in analog protection. This protection uses a comparator to disable the transistors after a temperature threshold that can be modified by changing one resistor in the comparator circuit (Appendix~\ref{chapter:Schematics}). 
 
-    As for the irradiance measurement, the board was designed to use a TSL2591, which is a digital light sensor with a wide dynamic range and high sensitivity. It can measure light intensity from 0.000118 lux to 88,000 lux, making it suitable for a wide range of lighting conditions. The sensor communicates with the \ac{mcu} via the I2C protocol, allowing for easy integration and data acquisition. However, this sensor is not ideal for outdoor use, since it can easily saturate and its spectrum is not ideal for solar irradiation measurement. The best application for this sensor is in laboratory, however, it was not needed, and therefore it was not used
+    As for the irradiance measurement, the board was designed to use a TSL2591, which is a digital light sensor with a wide dynamic range and high sensitivity. It can measure light intensity from 0.000188 lux to 88000 lux, making it suitable for a wide range of lighting conditions. The sensor communicates with the \ac{mcu} via the I2C protocol, allowing for easy integration and data acquisition. However, this sensor is not ideal for outdoor use, since it can easily saturate and its spectrum is not ideal for solar irradiation measurement. The best application for this sensor is in laboratory, however, it was not needed, and therefore it was not used.
 
     In the future, if the irradiance value needs to be used in the \ac{mppt} algorithm, a more precise irradiance sensor is needed. The most precise sensors use a \ac{pv} cell which, based on its temperature, short circuit current and open circuit voltage can provide a good estimation of the irradiance. The design of this circuit using the same cell model used in the \ac{pv} panel would accurately measure irradiance and have exactly the same spectral distribution as the \ac{pv} panel, which can be used for certain algorithms like \ac{lut}. This was not implemented in this project due to time constraints, but it is a good option for future work.
 
@@ -385,16 +389,16 @@ The \ac{mppt} algorithm and the monitoring system rely on measurements of the el
     \subsection{Firmware overview}
         The firmware uses a flag-based scheduler with four tasks, shown in Figure~\ref{fig:Firmware flowchart}: ADC (1~ms), \ac{mppt} (20~ms), \acs{can} (100~ms) and serial (1~s). The periods are user configurable, originally the \ac{mppt} period was set to 10~ms (as it is in simulations) and increased to 20~ms to improve the measurement accuracy by increasing the number of samples taken. A 1s watchdog timer resets the \ac{mcu} if a task crashes or enters infinite loops. 
 
-        The fastest of these is the ADC task, which converts the analogue readings into current, voltage and temperature. If any value exceeds the configured limits, a fault is raised and the charging state machine is blocked for 5s. After this delay the ADC task runs again and checks whether the faults have cleared. 
+        The fastest of these is the ADC task, which converts the analog readings into current, voltage and temperature. If any value exceeds the configured limits, a fault is raised and the charging state machine is blocked for 5s. After this delay the ADC task runs again and checks whether the faults have cleared. 
 
         \begin{figure}[!ht]
             \centering
             \includegraphics[width=0.65\textwidth]{Images/Implementation/Block diagram-Firmware_flowchart.drawio.pdf}
-            \caption{Firmware flowchart.}
+        \caption{Firmware flowchart.}
             \label{fig:Firmware flowchart}
         \end{figure}
         
-        The \ac{mppt} task is responsible for computing an average of the last measurements and refreshing the state machine, which changes the operation mode depending on the measurements and outputs a PWM duty cycle value. In Figure~\ref{fig: charging state machine}, is represented the flow chart of the \ac{mppt} task state machine. 
+        The \ac{mppt} task is responsible for computing an average of the last measurements and refreshing the state machine, which changes the operation mode depending on the measurements and outputs a PWM duty cycle value. In Figure~\ref{fig: charging state machine} is represented the flow chart of the \ac{mppt} task state machine. 
 
         \begin{figure}[!ht]
             \centering
@@ -403,17 +407,17 @@ The \ac{mppt} algorithm and the monitoring system rely on measurements of the el
             \label{fig: charging state machine}
         \end{figure}
 
-        The states are divided into charging and not charging. There are 5 "not charging" states:
-        \begin{itemize}[leftmargin=4em, itemsep=1pt, topsep=2pt]
-            \item \textbf{Delay}: waits 200 cycles (4~s) to skip the transients and then decides the next state. This state is important to let the output capacitors discharge when load is disconnected, therefore enabling the detection of the "No load" state;
+        The states are divided into charging and not charging. There are 5 ``not charging" states:
+        \begin{itemize}[leftmargin=3em, itemsep=0pt, topsep=0pt]
+            \item \textbf{Delay}: waits 200 cycles (4~s) to skip the transients and then decides the next state. This state is important to let the output capacitors discharge when load is disconnected, therefore enabling the detection of the ``No load" state;
             \item \textbf{Disable}: disables the \acs{dc}-\acs{dc};
             \item \textbf{No Source}: the solar panel is disconnected and therefore the \acs{dc}-\acs{dc} is disabled;
             \item \textbf{No load}: the battery is disconnected, and therefore the output voltage is set to the maximum battery voltage to prevent the need for a precharge circuit;
-            \item \textbf{Charge finished}: similar to "No load", runs a proportional controller to follow the maximum battery voltage to prevent the need for a precharge.
+            \item \textbf{Charge finished}: similar to ``No load", runs a proportional controller to follow the maximum battery voltage to prevent the need for a precharge.
         \end{itemize} 
 
         As for the charging states, there are also five:
-        \begin{itemize}[leftmargin=4em, itemsep=1pt, topsep=2pt]
+        \begin{itemize}[leftmargin=3em, itemsep=0pt, topsep=0pt]
             \item \textbf{Sweep delay}: wait between sweep steps to ignore transients;
             \item \textbf{Sweep}: decrease the duty cycle until the end of the sweep. The sweep is used to find a true \ac{mpp} and ignore local maximums generated by partial shading;
             \item \textbf{MPPT algorithm}: runs the \ac{mppt} algorithm chosen;
@@ -422,114 +426,16 @@ The \ac{mppt} algorithm and the monitoring system rely on measurements of the el
         \end{itemize}
 
 
-    \subsection{Serial and CAN communication}
-        One of the most important features of this circuit board is the communication with the rest of the boat. This will enable better decision making relating to the energy budget. Also, it will be easier to detect broken or malfunctioning solar panels or human errors such as bad or forgotten connections.
+    
 
-        The main communication protocol is \ac{can}. This is the \ac{tsb} standard protocol and is widely used in the automotive industry due to its high robustness. The protocol was developed by Bosch in 1986 to let microcontrollers and devices talk to each other without a central host computer. 
+
+    \subsection{Graphical User Interface}
+    \label{sec:gui}
+        \textcolor{red}{ In parallel with the design and test of the \ac{mppt} board, a \ac{gui} was developed to make the project more accessible and easy to use. It was built from scratch with the cross-platform Qt framework, inspired by the application developed in the BMS thesis of \textit{Sebastião Beirão}. }
+
+        \textcolor{red}{The \ac{gui} communicates with the board over Serial or \ac{can} (the latter through a PEAK-CAN adapter). Both protocols, and the EEPROM emulation used to store the configurations, are described in Appendix~\ref{chapter:coms}.}
         
-        From a hardware point of view, \ac{can} uses a bus instead of wire to wire communication. It also uses twisted wires (\ac{can} High and \ac{can} Low) to reduce electrical noise. From a software point of view, it uses an error checking system (CRC) ensuring reliability.
-
-        For \ac{tsb} electrical system, it was developed a \ac{can} protocol on top of the standard \ac{can} communication. Each message is structured as shown in Figure~\ref{fig:can_protocol} following the \ac{can} 2.0A standard.
-        
-        \begin{figure}[!ht]
-            \centering
-            \includegraphics[width=0.85\textwidth]{Images/Implementation/CAN protocol.png}
-            \caption{CAN protocol structure.}
-            \label{fig:can_protocol}
-        \end{figure}
-        
-        The 11 bits marked in green (Arbitration Field) can be used by each protocol differently. Usually, it is used to send priority bits, device ID and message ID. In the current vessel (\ac{sg01}), the priority bits were removed and used to increase the number of devices on the bus. With the current structure, represented in Table~\ref{tab:Arbitration Field}, the protocol supports up to 32 devices, each with 63 messages. 
-
-        \begin{table}[!ht]
-            \caption{\ac{tsb} CAN messages arbitration field.}
-            \centering
-            \begin{tabular}{|c|c|}
-            \hline
-            Message ID & Device ID \\
-            \hline
-            6 bits & 5 bits \\
-            \hline
-            \end{tabular}
-            \label{tab:Arbitration Field}
-        \end{table}
-
-        In the Control field, the first bit indicates whether to use Extended IDs, and the next bit is reserved. The yellow field is called Data Length Code (DLC) and is where the length of the data is defined. The maximum length is 8 bytes. Then there is the Data field (represented in red). 
-
-        The rest of the fields are treated by the \ac{can} library which is an adaptation of the open source library called \texttt{STM32\_CAN} by pazi88.
-
-        For the \ac{mppt} it was defined an ID structure, where the device ID is maintained intact, and Message ID is divided in two. The 3 most significant bits represent the \ac{mppt} number from 0 to 7, and the remaining bits identify the messages. This structure provides enough message IDs for each \ac{mppt} as well as not occupying a lot of Device IDs. Table~\ref{tab:mppt_message_ids} shows an example of the corresponding IDs when the Device ID is 0x0D (default ID).
-
-        \begin{table}[!ht]
-            \caption{CAN IDs for each MPPT number and message.}
-            \centering
-            \begin{tabular}{|c|c|c|c|c|}
-                \hline
-                \textbf{MPPT Number} & \textbf{MSG:MPPT\_bat} & \textbf{MSG:MPPT\_pv} & \textbf{MSG:MPPT\_aux1} & \textbf{MSG:MPPT\_aux2} \\
-                \hline
-                \textbf{0} & \texttt{0x00D} & \texttt{0x02D} & \texttt{0x04D} & \texttt{0x06D} \\
-                \hline
-                \textbf{1} & \texttt{0x10D} & \texttt{0x12D} & \texttt{0x14D} & \texttt{0x16D} \\
-                \hline
-                \textbf{2} & \texttt{0x20D} & \texttt{0x22D} & \texttt{0x24D} & \texttt{0x26D} \\
-                \hline
-                \textbf{3} & \texttt{0x30D} & \texttt{0x32D} & \texttt{0x34D} & \texttt{0x36D} \\
-                \hline
-                \textbf{4} & \texttt{0x40D} & \texttt{0x42D} & \texttt{0x44D} & \texttt{0x46D} \\
-                \hline
-                \textbf{5} & \texttt{0x50D} & \texttt{0x52D} & \texttt{0x54D} & \texttt{0x56D} \\
-                \hline
-                \textbf{6} & \texttt{0x60D} & \texttt{0x62D} & \texttt{0x64D} & \texttt{0x66D} \\
-                \hline
-                \textbf{7} & \texttt{0x70D} & \texttt{0x72D} & \texttt{0x74D} & \texttt{0x76D} \\
-                \hline
-            \end{tabular}
-            \label{tab:mppt_message_ids}
-        \end{table}
-
-        The Device ID can be configured/changed via \ac{gui} however, the logic is maintained.
-
-        The CAN protocol is excellent for communication between boards, however, it is not the most practical protocol for configuration because the \ac{can} IDs can change between vessels and imply the use of an external hardware to communicate between the board and a computer.
-
-        In contrast, serial communication is done by just connecting a cable to the board, and since the protocol is only used for configuration and data analysis, it can be the same forever, and if it needs to be changed, it does not depend on any vessel. 
-
-        There is no default protocol to send data over serial, however, during the \ac{bms} thesis a serial protocol was created by the team and will serve has based for this project. Unfortunately, the firmware library is not compatible with STMs, so it was created from scratch.
-
-        The protocol uses the structure defined in Table~\ref{tab:serial_message_format}. It begins with the Start Byte, which is defined as 0xAC, followed by the device ID, which defines the source of the message, and the message ID, defining what message the device is sending, the data length, the data, the checksum byte, and the end byte (0xAD) marking the end of the message.
-
-        \begin{table}[!h]
-            \centering
-            \caption{\ac{tsb} Serial messages format.}
-            \label{tab:serial_message_format}
-            \begin{tabular}{|c|c|c|c|c|c|c|}
-                \hline
-                \textbf{Start} & \textbf{Device ID} & \textbf{MSG ID} & \textbf{LEN} & \textbf{Data} & \textbf{Checksum} & \textbf{END} \\ \hline
-                1 Byte & 1 Byte & 1 Byte & 1 Byte & 8 Bytes & 1 Byte & 1 Byte \\ \hline
-            \end{tabular}
-        \end{table}
-        
-        Similar to the CAN protocol, for each message, a Message ID was defined respecting the same logic. This ID, alongside with the Device ID and length, is initialized at the beginning of the code, the rest of the variables are handled by the library, except the data field which is changed before sending any message.
-        
-        The Data of each message is structured in the same way as in \ac{can} protocol however it was added 4 messages for configuration. These messages enable the change of current limits, voltage limits, \ac{mppt} parameters, \ac{can} settings and CC-CV targets.
-        
-
-    \subsection{EEPROM emulation}
-        To save the configuration received from the serial protocol, a library was used that emulates an EEPROM, which is a type of non-volatile memory that retains its contents after power down. EEPROMs have been used for many years in a wide range of devices to store settings, calibration data, and backups. In this project, no external EEPROM was added to the board, and the \ac{mcu} does not include one internally. However, the library can use internal flash memory, which is normally reserved for the flashed code, to store data, thereby emulating EEPROM behavior.
-
-        The main disadvantages of this approach are limited storage capacity and reduced write endurance compared with a dedicated EEPROM. The STM32 internal flash can typically withstand on the order of 10,000 erase cycles per page, whereas external EEPROM devices often support roughly one order of magnitude more. Even so, this is not a practical limitation in this application. Configuration data is stored as a small set of 16-bit variables, and each save operation appends new records to flash rather than overwriting the previous value in place. Each page can hold 252 variables. For this project, a full board configuration requires 13 write operations, therefore, one flash page can hold many configuration updates before it becomes full and must be erased. Furthermore, the emulation is configured to use ten flash pages, with wear leveling implemented through page transfer and cleanup. When a page is full, the latest values are copied to another page and the old page is erased. This distributes erase cycles across multiple pages and extends the effective lifetime of the memory.
-
-        In conclusion, neither storage capacity nor endurance is expected to be a problem for this project. Under the current configuration, a complete configuration upload would need to be performed hundreds of thousands of times before the theoretical endurance limit of a flash page is reached, which is far beyond the expected use case of occasional configuration updates over serial.
-
-        Since the emulated EEPROM shares the same physical flash as the firmware, care must be taken to ensure that program code is never placed in the reserved EEPROM region. This was achieved by modifying the linker script, which defines the memory map used during the build process. The length of the program flash region was reduced so that firmware is linked only below the first address saved for EEPROM emulation.
-
-        Two additional mechanisms were implemented to protect the emulated EEPROM from accidental corruption. The first is a magic word that is written to the first address of each page. This is a fixed 16-bit signature that indicates that the page was written by valid firmware rather than left as uninitialized or partially erased flash. The second is a validation process. Each variable is only considered valid if it is within the specified range.
-
-
-    \section{Graphical User Interface}
-        In parallel with the design and test of the \ac{mppt} board, a \ac{gui} was designed to make the project more accessible and easy to use. The application was built from scratch, however it was inspired in the application built during the \ac{bms} thesis of \textit{Sebastião Beirão}. It was built using QT framework, which is a powerful, cross platform software toolkit used to build high performance applications and \acp{gui} that run on multiple operating systems like Windows, macOS and Linux. 
-
-        This \ac{gui} communicates with the board with Serial or \ac{can} communication. To use \ac{can} communication, the computer should be connected to the bus with a tool called PEAK-CAN.
-        
-        After connecting the computer to the board, the application identifies the connected board and shows it to the user on the Dashboard page (Figure~\ref{fig:Dashboard}).On the main page, the user selects which board he is working on. The application is prepared for several \acp{pcb}, however, only the \ac{bms} and \ac{mppt} are correctly working. The rest are placeholders for future improvements.
+        After connecting the computer to the board, the application identifies the connected board and shows it to the user on the Dashboard page (Figure~\ref{fig:Dashboard}). On the main page, the user selects which board he is working on. The application is prepared for several \acp{pcb}, however, only the \ac{bms} and \ac{mppt} are correctly working. The rest are placeholders for future improvements.
 
         When the \ac{mppt} page is selected (Figure~\ref{fig:MPPT monitor GUI}), a new tab opens showing the most important variables, such as voltage, current, power, temperature, efficiency, irradiance, and duty cycle. Additionally, two visual representations are shown. On the left, a P-V graph shows theoretical curves for different irradiance values, with a blue dot at the current operating point that updates with the received data.
 

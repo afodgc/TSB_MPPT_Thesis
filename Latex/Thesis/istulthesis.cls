@@ -235,7 +235,7 @@
     %   {Thesis to obtain the Master of Science Degree in}
     %   {Disserta\c{c}\~ao para obten\c{c}\~ao do Grau de Mestre em}}
 \newcommand{\thesistypelang}{\IfLanguageName{english}
-        {Introduction to the Research in}
+        {Thesis to obtain the Master of Science Degree in}
         {Disserta\c{c}\~ao para obten\c{c}\~ao do Grau de Mestre em}}
 
 %

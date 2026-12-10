@@ -67,7 +67,7 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
 
 \section{Maximum Power Point Tracker (MPPT)}
 
-    There are two main types of "trackers": mechanical trackers and electrical trackers. Both aim to maximize the energy extracted from a photovoltaic panel, but in different ways. Mechanical trackers are movable structures that follow the sun's movement, maximizing the panel's exposure to sunlight throughout the day. These devices are complex, expensive, and inefficient, so most research has focused on electrical “tracking” of the \ac{mpp}.
+    There are two main types of ``trackers": mechanical trackers and electrical trackers. Both aim to maximize the energy extracted from a photovoltaic panel, but in different ways. Mechanical trackers are movable structures that follow the sun's movement, maximizing the panel's exposure to sunlight throughout the day. These devices are complex, expensive, and inefficient, so most research has focused on electrical “tracking” of the \ac{mpp}.
 
     An electrical \acf{mppt} charger is a device that is used to optimize the power output from solar panels by continuously tracking and adjusting the operation point of the panels to ensure they operate at their \ac{mpp}. 
 
@@ -192,7 +192,7 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
 
             \begin{table}[ht]
                 \centering
-                \caption{\acs{lut} matrix representation with $m \times n$ elements.}
+                \caption{\acs{lut} matrix representation with $n \times m$ elements.}
                 \label{tab:LUT_matrix}
                 \renewcommand{\arraystretch}{1.3}
                 \begin{tabular}{c|ccccccc}
@@ -208,7 +208,7 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
 
             The main advantage of this method is its speed since it can reach the \ac{mpp} in one clock cycle. This makes it suitable for applications that require fast tracking or use weak \acp{mcu}. However, it is not very accurate~\cite{Look-Up-Table_VS_PeO}. 
 
-            To improve the accuracy, the \acs{lut} table needs to be large, which increases the required memory resources. Also, by adding the temperature and/or irradiance to the table it would increase the accuracy, making it almost 100\% accurate, but this would increase the size of the table exponentially. In extreme cases, the memory requirements became expensive and slow. There is a trade-off between size, speed, and accuracy that needs to be considered when using this method. Also, the \acs{lut} method does not adapt to the aging of the solar panel or changes in its characteristics over time, unless the table is updated periodically through new measurements, which adds maintenance time.
+            To improve the accuracy, the \acs{lut} table needs to be large, which increases the required memory resources. Also, by adding the temperature and/or irradiance to the table it would increase the accuracy, making it almost 100\% accurate, but this would increase the size of the table exponentially. In extreme cases, the memory requirements become expensive and slow. There is a trade-off between size, speed, and accuracy that needs to be considered when using this method. Also, the \acs{lut} method does not adapt to the aging of the solar panel or changes in its characteristics over time, unless the table is updated periodically through new measurements, which adds maintenance time.
 
     \subsection{Comparison between MPPT algorithms}
         The four algorithms reviewed above differ in complexity, tracking accuracy, tracking speed, and maintenance. Table~\ref{tab:mppt-algorithm-comparison} summarizes these characteristics. Cells are marked as good, medium, or undesired according to the requirements of this project.
@@ -229,8 +229,8 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
             \toprule
             \textbf{Characteristic} & \textbf{Constant voltage} & \textbf{P\&O} & \textbf{IncCond} & \textbf{LUT} \\
             \midrule
-            Complexity & \G Low & \Y Medium & \Y Medium & \R High \\
-            Tracking accuracy & \R Low & \Y Medium & \G High & \Y medium \\
+            Complexity & \G Low & \Y Medium & \Y Medium/High & \R High \\
+            Tracking accuracy & \R Low & \Y Medium & \G High & \Y Medium \\
             Tracking speed & \R Low & \Y Medium & \G High & \G High \\
             Needs maintenance & \G no & \G no & \G no & \R yes \\
             \bottomrule
@@ -290,7 +290,7 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
 
 
     \subsection{Non-isolated DC-DC converters}
-        Modern non-isolated conversion circuits generally use one of three basic topologies: buck, boost, or buck-boost converters. They are "basic" in the sense that only one switching element is needed. Each topology provides a specific result, such as voltage step-down, voltage step-up, or hybrid mode~\cite{Comparison_PV_Converter_Technologies_1989}. 
+        Modern non-isolated conversion circuits generally use one of three basic topologies: buck, boost, or buck-boost converters. They are ``basic" in the sense that only one switching element is needed. Each topology provides a specific result, such as voltage step-down, voltage step-up, or hybrid mode~\cite{Comparison_PV_Converter_Technologies_1989}. 
 
             The \textbf{boost converter} is a step-up \acs{dc}-\acs{dc} converter widely employed in \ac{mppt} controllers when the required output voltage is higher than the solar panel open circuit voltage. 
             It uses an inductor to store energy when the transistor is in the ON state and a diode in reverse bias (Figure~\ref{fig:DC-DC_classic_topologys}b). When the transistor is on the OFF state, the inductor releases the stored energy to the output through the diode, increasing the output voltage ~\cite{Non_Isolated_DC_DC_Converters_MPPT_Controller_2021}.
@@ -317,7 +317,7 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
             The conventional buck-boost converter produces an output voltage inverted relative to the input, which creates challenges for sensor measurements, driving circuits, and isolation, consequently, this option was excluded for the current project \cite{Non_Isolated_DC_DC_Converters_MPPT_Controller_2021}.
 
 
-            An enhanced variant of the buck-boost converter is the CUK converter, illustrated in Figure~\ref{fig:DC-DC_buck_bost}a. The main characteristic of the CUK converter is that the currents through inductors $L_1$ and $L_2$ are equal, allowing the use of a common magnetic core, which helps reduce current ripple. However, a major drawback of this topology is that the entire load current must pass through the coupling capacitor $C$. In addition, the converter produces an inverted output voltage~\cite{Non_Isolated_DC_DC_Converters_MPPT_Controller_2021}.
+            An enhanced variant of the buck-boost converter is the CUK converter, illustrated in Figure~\ref{fig:DC-DC_buck_bost}a. Its main characteristic is the use of two inductors, $L_1$ and $L_2$, which provide continuous input and output currents, respectively. These inductors can be integrated into a common magnetic core, potentially reducing the converter's size and electromagnetic interference. However, a major drawback of this topology is that the entire load current must pass through the coupling capacitor $C$. In addition, the converter produces an inverted output voltage~\cite{Non_Isolated_DC_DC_Converters_MPPT_Controller_2021}.
 
             The issue of output voltage polarity inversion can be addressed by using a single-ended primary inductor converter (SEPIC), as shown in Figure~\ref{fig:DC-DC_buck_bost}b. Nevertheless, its main drawbacks are the high output current and voltage ripple which increases losses and electromagnetic interference (EMI)~\cite{Comparative_Analysis_Non_Isolated_DC_DC_Converters_Solar_PV_2021}. The ZETA converter, shown in Figure~\ref{fig:DC-DC_buck_bost}c, mitigates these limitations by improving output current characteristics while maintaining the same output voltage polarity as the SEPIC converter~\cite{PeO_and_Newton_Raphson_Comparison}\cite{Non_Isolated_DC_DC_Converters_MPPT_Controller_2021}.
 
@@ -368,7 +368,7 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
             Switch stress & \G No & Yes & \G No & Yes & Yes & Yes \\
             \midrule
             \multicolumn{7}{l}{\textit{\textbf{Functional aspects}}} \\
-            Type & \G Step-Up & Step-Down & \DG Step-Down/Up & \DG Step-Down/Up & \DG Step-Down/Up & \DG Step-Down/Up \\
+            Type & \DG Step-Up & Step-Down & \G Step-Down/Up & \G Step-Down/Up & \G Step-Down/Up & \G Step-Down/Up \\
             Versatility & Low & Low & Medium & Medium & \G High & \G High \\
             Inverted output & \G No & \G No & Yes & Yes & \G No & \G No \\
             Reliability & \G High & \G High & \G High & Medium & Medium & Medium \\
@@ -401,12 +401,12 @@ In this chapter, the main State-of-the-Art concepts regarding the engineering be
     Several charging techniques are available for lithium-ion batteries. For the application considered in this work, the most relevant approach is the constant-current constant-voltage (\acs{cc}-\acs{cv}) charging method~\cite{Charging_Algorithms_Nickel_Lithium_Battery_2011}. It is also widely used in commercial chargers because of its simplicity and effectiveness~\cite{Review_Different_Charging_Techniques_Lithium_Polymer_Battery_2015}. 
     This method consists of two main phases (Figure~\ref{fig:CC-CV profile}). In the first phase, the battery is charged at a constant current until it reaches its maximum voltage. In the second phase, the voltage is held constant at this limit while the current gradually decreases as the battery approaches full charge. Once the current drops below a certain threshold, the charging process is terminated to prevent overcharging~\cite{Review_Different_Charging_Techniques_Lithium_Polymer_Battery_2015}.
 
-    When employing the \acs{cc}-\acs{cv} charging technique with a \ac{mppt} controller, the initial \ac{cc} phase is regulated by the \ac{mppt} algorithm, which extracts the maximum available power from the solar panel, limited by the maximum charging current. If the maximum charge current is reached, it operates at \ac{cc}. Once the \ac{cv} phase is reached, the \ac{cc}/\ac{mppt} function is disabled, and the power converter increases the solar panel voltage to progressively reduce the charging current while keeping the output voltage constant.
+    When employing the \acs{cc}-\acs{cv} charging technique with an \ac{mppt} controller, the initial \ac{cc} phase is regulated by the \ac{mppt} algorithm, which extracts the maximum available power from the solar panel, limited by the maximum charging current. If the maximum charge current is reached, it operates at \ac{cc}. Once the \ac{cv} phase is reached, the \ac{cc}/\ac{mppt} function is disabled, and the power converter increases the solar panel voltage to progressively reduce the charging current while keeping the output voltage constant.
 
 
     \begin{figure} [!ht]
         \centering
-        \includegraphics[width=0.45 \textwidth]{Images/Background/CC-CV graph.pdf}
+        \includegraphics[width=0.65 \textwidth]{Images/Background/CC-CV graph.pdf}
         \qquad
         \caption{Charging profile of CC/CV~\cite{Charging_Algorithms_Lithium_Ion_Batteries_Overview_2012}.}
         \label{fig:CC-CV profile}
@@ -575,7 +575,7 @@ Overall, none of the evaluated commercial \ac{mppt} chargers fully satisfy the t
         \multicolumn{6}{l}{\textit{\textbf{Hardware implementation}}} \\
         MCU & ATtiny461A-U & Unknown & STM32G474 & Unknown & Unknown \\
         MCU Details &
-        8-bit, RISC, 64~MHz &
+        8-bit, RISC, 20~MHz &
         -- &
         32-bit, Arm, 170~MHz  &
         -- &

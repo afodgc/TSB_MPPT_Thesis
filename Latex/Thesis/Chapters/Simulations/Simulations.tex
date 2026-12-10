@@ -38,12 +38,12 @@
         \begin{figure}[!ht]
             \centering
             % \includegraphics[width=0.7\textwidth]{Images/Implementation/cc_cv_points.pdf}
-            \includegraphics[width=0.8\textwidth]{Images/Implementation/cc_cv_points_right.pdf}
+            \includegraphics[width=0.9\textwidth]{Images/Implementation/cc_cv_points_right.pdf}
             \caption{Draft of CC-CV charge characteristics and analysis point selection.}
             \label{fig:cc-cv points}
         \end{figure}
 
-        It is important to note that, in this \ac{cc}-\ac{cv} charging profile, the constant current is determined by the solar panel rather than the battery, as is typically assumed. This is only possible because the maximum charging current of the battery is lower than the maximum current that can be supplied by the solar panel. Therefore, during the \ac{cc} phase, the converter operates at the \ac{mpp} of the solar panel.
+        It is important to note that, in this \ac{cc}-\ac{cv} charging profile, the constant current is determined by the solar panel rather than the battery, as is typically assumed. This is only possible because the maximum charging current of the battery is higher than the maximum current that can be supplied by the solar panel. Therefore, during the \ac{cc} phase, the converter operates at the \ac{mpp} of the solar panel.
 
         The timescale of the charging process depends on the battery capacity, with larger capacities requiring longer charging times under equivalent conditions.
 
@@ -54,7 +54,7 @@
 
         \begin{figure}[!ht]
             \centering
-            \includegraphics[width=0.9\textwidth]{Images/Implementation/Sim_circuit.png}
+            \includegraphics[width=0.95\textwidth]{Images/Implementation/Sim_circuit.png}
             \caption{Simulation circuit schematic.}
             \label{fig:sim_circuit}
         \end{figure}
@@ -103,9 +103,9 @@
             \hline
             1 & 0.42 & 0.44 & 0.55 & 0.58 & 1.27 & 2.69 & 1.89 & 1.33 & 0.98 & 0.63 \\
             2 & 0.66 & 0.68 & 0.66 & 0.68 & 1.37 & 4.79 & 3.34 & 2.34 & 1.71 & 1.07 \\
-            3 & 0.79 & 0.81 & 0.73 & 0.74 & 1.42 & 5.47 & 3.83 & 2.68 & 1.96 & 1.28 \\
+            3 & 0.79 & 0.81 & 0.73 & 0.75 & 1.42 & 5.47 & 3.83 & 2.68 & 1.96 & 1.28 \\
             4 & 1.06 & 1.06 & 0.69 & 0.67 & 0.96 & 5.56 & 3.86 & 2.71 & 2.01 & 1.29 \\
-            5 & 6.70 & 6.62 & 3.66 & 3.47 & 3.82 & 5.55 & 3.85 & 2.69 & 1.96 & 1.23 \\
+            5 & 6.70 & 6.62 & 3.66 & 3.46 & 3.82 & 5.55 & 3.85 & 2.69 & 1.96 & 1.23 \\
             \hline
             \end{tabular}
             \label{tab:loss_inductance_2}
@@ -132,7 +132,7 @@
         \end{table}
 
 
-        Both voltage ripples are lower than the goal defined in Table~\ref{tab:converter_constraints}. As for the current ripple, it is still reasonable. The losses/efficiency are also higher than what was aimed for, reaching efficiency values up to 99.4\%. 
+        Both voltage ripples are lower than the goal defined in Table~\ref{tab:converter_constraints}. As for the current ripple, it is still reasonable. The efficiency is also higher than what was aimed for, reaching efficiency values up to 99.4\%. 
 
         A voltage sweep was performed, and as expected, the efficiency drops with the increase of output voltage (Figure~\ref{fig:voltage_sweep}). Also, as mentioned earlier, the output current drops because, in \ac{cc} mode, the solar panel current is constant, so the output current decreases as battery voltage increases due to power conservation.
 
@@ -152,13 +152,6 @@
             \caption{Battery voltage sweep simulation results (solar panel in \ac{mpp}).}
             \label{fig:voltage_sweep}
         \end{figure}
-
-        % \begin{figure}[!ht]
-        %     \centering
-        %     \includegraphics[width=0.7\textwidth]{Images/Implementation/vbat__sweep_sim_res.pdf}
-        %     \caption{Battery voltage sweep simulation results.}
-        %     \label{fig:voltage_sweep}
-        % \end{figure}
 
         Note: two Schottky diodes added in prototype version 1.1 were not included in these simulations. They increase the simulated efficiency by only $+0.03\%$, which is negligible given the short dead time ($0.375\%$ of the PWM period).
 
@@ -229,7 +222,7 @@
         Last but not least, the rest of the electronics (\acs{mcu}, \acs{dc}-\acs{dc}, sensors, etc.) were considered too. The sum of the maximum currents of all components was calculated. Then the power losses was estimated based on the power and efficiency of each \acs{dc}-\acs{dc} converter, Equation~\ref{eq:aux_losses}.
 
         \begin{equation}
-            P_{aux} = (I_{3v3} * 3.3) * eff_{dcdc} + (I_{5} * 5) * eff_{dcdc} + I_{in}*R_{shunt} + I_{out}*R_{shunt} + P_{gate}
+            P_{aux} = (I_{3v3}^2 * 3.3) * eff_{dcdc} + (I_{5}^2 * 5) * eff_{dcdc} + I_{in}^2*R_{shunt} + I_{out}^2*R_{shunt} + P_{gate}
             \label{eq:aux_losses}
         \end{equation}
 
@@ -237,7 +230,7 @@
 
         \begin{figure}[!ht]
             \centering
-            \includegraphics[width=0.7\textwidth]{Images/Implementation/fig_loss_breakdown.pdf}
+            \includegraphics[width=0.80\textwidth]{Images/Implementation/fig_loss_breakdown.pdf}
             \caption{Prototype analytical power loss distribution at Case~2.}
             \label{fig:loss_breakdown}
         \end{figure}
