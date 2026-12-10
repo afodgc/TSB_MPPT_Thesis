@@ -431,9 +431,9 @@ The \ac{mppt} algorithm and the monitoring system rely on measurements of the el
 
     \subsection{Graphical User Interface}
     \label{sec:gui}
-        \textcolor{red}{ In parallel with the design and test of the \ac{mppt} board, a \ac{gui} was developed to make the project more accessible and easy to use. It was built from scratch with the cross-platform Qt framework, inspired by the application developed in the BMS thesis of \textit{Sebastião Beirão}. }
+        In parallel with the design and test of the \ac{mppt} board, a \ac{gui} was developed to make the project more accessible and easy to use. It was built from scratch with the cross-platform Qt framework, inspired by the application developed in the BMS thesis of \textit{Sebastião Beirão}. 
 
-        \textcolor{red}{The \ac{gui} communicates with the board over Serial or \ac{can} (the latter through a PEAK-CAN adapter). Both protocols, and the EEPROM emulation used to store the configurations, are described in Appendix~\ref{chapter:coms}.}
+        The \ac{gui} communicates with the board over Serial or \ac{can} (the latter through a PEAK-CAN adapter). Both protocols, and the EEPROM emulation used to store the configurations, are described in Appendix~\ref{chapter:coms}.
         
         After connecting the computer to the board, the application identifies the connected board and shows it to the user on the Dashboard page (Figure~\ref{fig:Dashboard}). On the main page, the user selects which board he is working on. The application is prepared for several \acp{pcb}, however, only the \ac{bms} and \ac{mppt} are correctly working. The rest are placeholders for future improvements.
 

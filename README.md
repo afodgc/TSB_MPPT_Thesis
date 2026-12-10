@@ -2,10 +2,16 @@
 
 ## Most important files:
 
-PDF file: [Link](./Latex/Main_Document.pdf)
+Thesis PDF file: [Link](./Latex/Thesis/Main_Document.pdf)
 
-Schematic pdf: [Link](./Altium/Schematic%20PDF.pdf)
+Thesis summary PDF file: [Link](./Latex/IEEE_summary/summary.pdf)
 
-Additionally, LTspice folder is saved some data from LTspice simulations. In [Link](./LTspice/README.md) is described the different simulations done.
+Some simulations ready to be used: [Link](https://github.com/afodgc/Simulations_tese_mppt)
 
-Some useful datasheets are save in the Datasheets folder, alongside with a summary of the important specs of the battery and solar panel.
+## Extra
+The folder \Extra contains some datasheets, small tutorials and Ltspice results. Not important.  
+
+PIC2 was the course where this work started. The information in this document is similar to the one presented in chapter 3 of the final thesis. However, some errors can be found.
+
+PIC2 repo: [Link](https://github.com/afodgc/PIC2.git)
+
