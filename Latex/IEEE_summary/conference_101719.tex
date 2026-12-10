@@ -1,8 +1,8 @@
 % IEEE conference summary of the MSc dissertation
 % "Fast response MPPT charger for the Técnico Solar Boat"
 % Template filename follows the IEEE conference template (conference_101719).
-% \documentclass[conference]{IEEEtran}
-\documentclass[conference,9pt]{IEEEtran}
+\documentclass[conference]{IEEEtran}
+% \documentclass[conference,9pt]{IEEEtran}
 \IEEEoverridecommandlockouts
 
 \usepackage{cite}
@@ -16,6 +16,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{url}
+\usepackage[hidelinks]{hyperref}
 \extrafloats{24}
 \setlength{\textfloatsep}{8pt plus 2pt minus 4pt}
 \setlength{\floatsep}{6pt plus 2pt minus 2pt}
@@ -40,7 +41,7 @@
 \thispagestyle{plain}
 
 \begin{abstract}
-    Solar-powered vessels need effective energy conversion under rapidly changing conditions. The solar panels operate at their maximum power point (MPP) thanks to a maximum power point tracker (MPPT) charger. This work presents the design, simulation, and testing of a fast-response MPPT charger for the low-voltage battery of São Gabriel 01, the latest vessel of Técnico Solar Boat (TSB). The developed prototype is a synchronous boost converter operating at 100~kHz, controlled by an STM32 microcontroller. A perturb-and-observe (P\&O) algorithm was selected as the best compromise between tracking speed, accuracy, and complexity. Both the algorithm and the converter were simulated in LTspice and Matlab. A hand-assembled prototype, costing about 125~\texteuro{}, reached a measured efficiency of 96.6-96.8\% (including all prototype losses) and an estimated power-stage efficiency of 97-97.5\%. Tracking settled within 100~ms in typical irradiance and temperature steps and within 200~ms in the most demanding tests, with about 99\% tracking accuracy. The prototype followed the expected CC-CV charging curve in the laboratory and on shore, and charged a battery on the water aboard NAV-45 while tracking the MPP. The board also provides CAN telemetry and a configuration interface for integration in the vessel.
+    Solar-powered vessels need effective energy conversion under rapidly changing conditions. The solar panels operate at their maximum power point (MPP) thanks to a maximum power point tracker (MPPT) charger. This work presents the design, simulation, and testing of a fast-response MPPT charger for the low-voltage battery of São Gabriel 01, the latest vessel of Técnico Solar Boat (TSB). The developed prototype is a synchronous boost converter operating at 100~kHz, controlled by an STM32 microcontroller. A perturb-and-observe (P\&O) algorithm was selected as the best compromise between tracking speed, accuracy, and complexity. Both the algorithm and the converter were simulated in LTspice and Matlab. A hand-assembled prototype, costing about 125~\texteuro{}, reached a measured efficiency of 96.6-96.9\% (including all prototype losses) and an estimated power-stage efficiency of 97-97.5\%. Tracking settled within 100~ms in typical irradiance and temperature steps and within 200~ms in the most demanding tests, with about 99\% tracking accuracy. The prototype followed the expected CC-CV charging curve in the laboratory and on shore, and charged a battery on the water aboard NAV-45 while tracking the MPP. The board also provides CAN telemetry and a configuration interface for integration in the vessel.
 
 \end{abstract}
 
@@ -77,15 +78,15 @@
 
     \subsection{Electrical architecture}
 
-    The electrical system is composed of a low-voltage system and a high-voltage system (Fig.~\ref{fig:architecture}). The high-voltage system is responsible for propelling the vessel. The low voltage system is responsible for the rest of the electrical components of the vessel, such as the electric steering, throttle, telemetry, flight control, etc. 
+    The electrical system is composed of a low-voltage system and a high-voltage system. The high-voltage system is responsible for propelling the vessel. The low voltage system is responsible for the rest of the electrical components of the vessel, such as the electric steering, throttle, telemetry, flight control, etc. 
     A low voltage battery was built by the team using lithium-ion cells in a 12s28p configuration. To increase the autonomy of the low voltage battery, 12 solar panels were built by the team and are attached to the deck, connected to four MPPT chargers, totaling a maximum power of 526.4~W. However, there is still room to grow. Unused deck area could raise that to about $977~\mathrm{W}$. 
 
-    \begin{figure}[!t]
-        \centering
-        \includegraphics[width=0.85\linewidth,height=0.16\textheight,keepaspectratio]{Images/System/Sys_diagram.pdf}
-        \caption{Simplified electrical architecture of SG01. Solar conversion serves the low-voltage auxiliary battery.}
-        \label{fig:architecture}
-    \end{figure}
+    % \begin{figure}[!t]
+    %     \centering
+    %     \includegraphics[width=0.85\linewidth,height=0.16\textheight,keepaspectratio]{Images/System/Sys_diagram.pdf}
+    %     \caption{Simplified electrical architecture of SG01. Solar conversion serves the low-voltage auxiliary battery.}
+    %     \label{fig:architecture}
+    % \end{figure}
 
     Based on the current installation and on previous vessels made by TSB, it was defined that the prototype must be able to use cell strings from 20 to 40 series cells and be optimized for 35 cells (Table~\ref{tab:pv}). 
 
@@ -100,12 +101,14 @@
             String & $V_{\mathrm{mpp}}$ & $I_{\mathrm{mpp}}$ & $P_{\mathrm{mpp}}$ & $V_{\mathrm{oc}}$ & $I_{\mathrm{sc}}$ \\
             & (V) & (A) & (W) & (V) & (A) \\
             \midrule
-            40 cells & 24.68 & 6.05 & 149.31 & 29.0 & 6.374 \\
-            35 cells & 21.88 & 6.05 & 132.37 & 25.4 & 6.374 \\
-            20 cells & 12.34 & 6.05 & 74.66 & 14.5 & 6.374 \\
+            40 cells & 24.680 & 6.05 & 149.31 & 29.000 & 6.374 \\
+            35 cells & 21.595 & 6.05 & 132.34 & 25.375 & 6.374 \\
+            20 cells & 12.340 & 6.05 & 74.66 & 14.500 & 6.374 \\
             \bottomrule
         \end{tabular}
     \end{table}
+
+        
 
     The onboard low-voltage battery is a 12s28p assembly of Samsung INR21700-50G cells (43.2~V nominal, 50.4~V maximum, 30~V minimum, 135.8~Ah). It was carried over from another boat and is heavier than SG01 needs. Autonomy estimates therefore also use the smaller 12s7p pack from another TSB vessel, São Rafael 03 (35~Ah, 1512~Wh). 
     % A 12s1p pack (5.14~Ah) was used only to shorten laboratory charge tests. 
@@ -273,7 +276,7 @@
 
     The RMS value of the triangular inductor ripple current is given by $(\Delta I_L/2)/\sqrt{3}$. For $\Delta I_L = 4.26~\mathrm{A}$, this results in an input current ripple of $1.23~\mathrm{A}$. As for the output, Eq.~\eqref{eq:icout_ripple} gives the output ripple current from the input current, the inductor ripple, and the duty cycle. The expression is largest at $D = 0$.
     \begin{equation}
-        I_{ripple_{out}} > \sqrt{\frac{I_{\mathrm{in}}^{2}}{4} + \frac{\Delta I_L^{2}}{12}(1-D)^2}  
+        I_{ripple_{out}} > \sqrt{\frac{I_{\mathrm{in}}^{2}}{4} + \frac{\Delta I_L^{2}}{12}(1-D)}  
         \label{eq:icout_ripple}
     \end{equation}
         
@@ -305,21 +308,21 @@
 
     \subsection{Firmware}
 
-    A 1~ms tick runs four tasks (Fig.~\ref{fig:Firmware flowchart}): ADC task every 1~ms, the MPPT state machine every 20~ms, CAN task every 100~ms, and serial task every 1~s. The ADC task scales the input reading to the correct units and detects faults. If a fault is detected, the charging state machine is blocked for at least 5 seconds, until the fault is cleared. The MPPT task averages the latest samples and runs the charging state machine. The state machine (Fig.~\ref{fig:sm}) decides where the battery is on the charge curve and updates the duty cycle. The running period of this task can be changed. Initially 10~ms was used (as in simulations), but it was increased to provide more samples between each step.
+    A 1~ms tick runs four tasks (Fig.~\ref{fig:Firmware flowchart}): ADC task every 1~ms, the MPPT state machine every 20~ms, CAN task every 100~ms, and serial task every 1~s. The ADC task scales the input reading to the correct units and detects faults. If a fault is detected, the charging state machine is blocked for at least 5 seconds, until the fault is cleared. The MPPT task averages the latest samples and runs the charging state machine. The state machine decides where the battery is on the charge curve and updates the duty cycle. The running period of this task can be changed. Initially 10~ms was used (as in simulations), but it was increased to provide more samples between each step.
 
     \begin{figure}[!t]
         \centering
-        \includegraphics[width=0.85\linewidth]{Images/Implementation/Block diagram-Firmware_flowchart.drawio.pdf}
+        \includegraphics[width=0.95\linewidth]{Images/Implementation/Block diagram-Firmware_flowchart.drawio.pdf}
         \caption{Firmware flowchart.}
         \label{fig:Firmware flowchart}
     \end{figure}
 
-    \begin{figure}[!t]
-        \centering
-        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{Images/Implementation/MPPT_state_machine.drawio.pdf}
-        \caption{Charge state machine. Tracking runs only while both the string and the battery are present and inside their limits.}
-        \label{fig:sm}
-    \end{figure}
+    % \begin{figure}[!t]
+    %     \centering
+    %     \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{Images/Implementation/MPPT_state_machine.drawio.pdf}
+    %     \caption{Charge state machine. Tracking runs only while both the string and the battery are present and inside their limits.}
+    %     \label{fig:sm}
+    % \end{figure}
 
     The states are divided into charging and non-charging. The non-charging states are Delay, Disable, No Source, No Load, and Charge finished. The Delay lets the output capacitors settle, so that a missing battery is not misread. The Disable and No Source states keep the converter off. The No load and Charge finished states keep the output voltage at the maximum battery voltage to prevent inrush current when a device is connected. The charge states are Sweep delay, Sweep, MPPT algorithm, Constant Current (CC) and Constant Voltage (CV). The MPPT algorithm, CC and CV states are responsible for the charging curve, while the Sweep and Sweep Delay are used only once to find the global MPP. The Sweep is optional and is used to ignore local MPPs caused by shading.
 
@@ -452,7 +455,7 @@
 
     \subsection{Efficiency and temperature}
 
-    The efficiency was measured with a fixed duty cycle and resistive load to match four charging points of the CC-CV curve present in simulation. The reading (Table~\ref{tab:eff}) includes every loss on the board, sensing and control included. The end-to-end efficiency is 96.6-96.8\%, which is above the 90\% target. Considering a power consumption of 0.5~W with the boost converter turned off, the efficiency of the boost converter is 97.0-97.5\%. The remaining gap between simulation and experimental results is likely due to PCB copper, which simulations omit.
+    The efficiency was measured with a fixed duty cycle and resistive load to match four charging points of the CC-CV curve present in simulation. The reading (Table~\ref{tab:eff}) includes every loss on the board, sensing and control included. The end-to-end efficiency is 96.6-96.9\%, which is above the 90\% target. Considering a power consumption of 0.5~W with the boost converter turned off, the efficiency of the boost converter is 97.0-97.5\%. The remaining gap between simulation and experimental results is likely due to PCB copper, which simulations omit.
 
     \begin{table}[!t]
         \centering
@@ -465,7 +468,7 @@
             Case & $P_{\mathrm{in}}$ & $P_{\mathrm{out}}$ & $\eta$ & $\eta$ power stage \\
             & (W) & (W) & (\%) & (\%) \\
             \midrule
-            1 & 127.4 & 123.4 & 96.8 & 97.2 \\
+            1 & 127.4 & 123.4 & 96.9 & 97.2 \\
             2 & 129.1 & 124.7 & 96.6 & 97.0 \\
             3 & 127.5 & 123.2 & 96.6 & 97.0 \\
             4 & 73.1 & 70.8 & 96.8 & 97.5 \\
@@ -525,28 +528,28 @@
 
     \begin{figure}[!t]
         \centering
-        \includegraphics[width=0.95\linewidth,height=0.16\textheight,keepaspectratio]{Images/LAB_res/charging_test_lab.pdf}
+        \includegraphics[width=0.98\linewidth,height=0.16\textheight,keepaspectratio]{Images/LAB_res/charging_test_lab.pdf}
         \caption{Laboratory charge of the 12s1p pack from the photovoltaic emulator. Constant current is the panel MPP; constant voltage follows once the cell limit is reached.}
         \label{fig:charge}
     \end{figure}
 
     \begin{figure}[!t]
         \centering
-        \includegraphics[width=0.95\linewidth,height=0.16\textheight,keepaspectratio]{Images/LAB_res/charging_test4.pdf}
+        \includegraphics[width=0.98\linewidth,height=0.16\textheight,keepaspectratio]{Images/LAB_res/charging_test4.pdf}
         \caption{Outdoor on-shore charge from two series panels (42 cells) on a cloudy day. Both the CC and CV intervals are visible.}
         \label{fig:full charge in field}
     \end{figure}
 
     \begin{figure}[!t]
         \centering
-        \includegraphics[width=0.95\linewidth,height=0.16\textheight,keepaspectratio]{Images/LAB_res/charging_test_NAVICTUS.pdf}
+        \includegraphics[width=0.98\linewidth,height=0.16\textheight,keepaspectratio]{Images/LAB_res/charging_test_NAVICTUS.pdf}
         \caption{On-water charge aboard NAV-45, showing the measured battery and panel voltage and current.}
         \label{fig:charge on water}
     \end{figure}
 
     \begin{figure}[!t]
         \centering
-        \includegraphics[width=\linewidth]{Images/LAB_res/charging_test_NAVICTUS_set.pdf}
+        \includegraphics[width=0.98\linewidth]{Images/LAB_res/charging_test_NAVICTUS_set.pdf}
         \caption{Solar power with vessel roll, pitch, and heading during the on-water test.}
         \label{fig:charge on water set}
     \end{figure}
@@ -555,7 +558,7 @@
 
     A fast-response MPPT charger was designed, built, and tested for the low-voltage auxiliary battery of SG01. The vessel's motion was used to establish the tracking requirements: following changes in irradiance or temperature, the operating point should return to the MPP within $1~\mathrm{s}$, with a target of $0.5~\mathrm{s}$ under typical conditions. These requirements guided the development of a $100~\mathrm{kHz}$ synchronous GaN boost converter, dimensioned using the electrical relationships governing the inductor and capacitors and subsequently refined through LTspice simulations. The power stage was combined with a P\&O algorithm, initially tuned in Simulink and subsequently refined through laboratory testing.
 
-    The charger achieves an end-to-end efficiency of $96.6$-$96.8\%$, exceeding the target of $90\%$. Excluding the power consumption of the auxiliary electronics, the boost converter efficiency is approximately $97.0$-$97.5\%$. The tracking algorithm returns to within $\pm 5\%$ of the MPP power in less than $100~\mathrm{ms}$ following typical irradiance and temperature changes, and within $200~\mathrm{ms}$ following the largest temperature step tested. 
+    The charger achieves an end-to-end efficiency of $96.6$-$96.9\%$, exceeding the target of $90\%$. Excluding the power consumption of the auxiliary electronics, the boost converter efficiency is approximately $97.0$-$97.5\%$. The tracking algorithm returns to within $\pm 5\%$ of the MPP power in less than $100~\mathrm{ms}$ following typical irradiance and temperature changes, and within $200~\mathrm{ms}$ following the largest temperature step tested. 
 
     Conducted emissions remain below the CISPR~25 Class~5 limits. Thermal testing in a closed enclosure showed that the hottest component reached a steady-state temperature of $51.6~^\circ\mathrm{C}$ without forced cooling.
     

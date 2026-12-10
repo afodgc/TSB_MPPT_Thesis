@@ -212,21 +212,21 @@
 
         
 
-        The gate driver losses are estimated using Equation~\ref{eq:gate_drive} which takes into account the energy needed to drive the transistors. Although the EPC23102 has an internal gate driver, this is still relevant.
+        % The gate driver losses are estimated using Equation~\ref{eq:gate_drive} which takes into account the energy needed to drive the transistors. Although the EPC23102 has an internal gate driver, this is still relevant.
 
-        \begin{equation}
-        P_{gate}= (Qg_{LS} + Qg_{HS})* Vdrv * fsw
-        \label{eq:gate_drive}
-        \end{equation}
+        % \begin{equation}
+        % P_{gate}= (Qg_{LS} + Qg_{HS})* Vdrv * fsw
+        % \label{eq:gate_drive}
+        % \end{equation}
 
         Last but not least, the rest of the electronics (\acs{mcu}, \acs{dc}-\acs{dc}, sensors, etc.) were considered too. The sum of the maximum currents of all components was calculated. Then the power losses was estimated based on the power and efficiency of each \acs{dc}-\acs{dc} converter, Equation~\ref{eq:aux_losses}.
 
         \begin{equation}
-            P_{aux} = (I_{3v3}^2 * 3.3) * eff_{dcdc} + (I_{5}^2 * 5) * eff_{dcdc} + I_{in}^2*R_{shunt} + I_{out}^2*R_{shunt} + P_{gate}
+            P_{aux} = (I_{3v3}^2 * 3.3) * eff_{dcdc} + (I_{5}^2 * 5) * eff_{dcdc} + I_{in}^2*R_{shunt} + I_{out}^2*R_{shunt}
             \label{eq:aux_losses}
         \end{equation}
 
-        Figure~\ref{fig:loss_breakdown} shows the resulting power-loss distribution. The calculated total power loss is approximately 1.98~W, corresponding to 98.50\% efficiency. This is about $1\%$ lower than the LTspice result, and a further reduction is expected in the laboratory because \ac{pcb} parasitics were not included.
+        Figure~\ref{fig:loss_breakdown} shows the resulting power-loss distribution. The calculated total power loss is approximately 2.02~W, corresponding to 98.47\% efficiency. This is about $1\%$ lower than the LTspice result, and a further reduction is expected in the laboratory because \ac{pcb} parasitics were not included.
 
         \begin{figure}[!ht]
             \centering
@@ -235,7 +235,7 @@
             \label{fig:loss_breakdown}
         \end{figure}
 
-        The inductor \acs{dc} losses are the largest term, followed by the auxiliary electronics (mainly the auxiliary \acs{dc}-\acs{dc} conversion), the GaN transistor losses ($24.4\%$) and the capacitors ($23.5\%$). Overall, nearly half of the losses come from passive components, about one quarter from the transistors and one quarter from the rest of the circuit. Despite this, both the simulation and the analytical model indicate a highly efficient converter.
+        The inductor \acs{dc} losses are the largest term, followed by the auxiliary electronics (mainly the auxiliary \acs{dc}-\acs{dc} conversion), the GaN transistor losses ($23.9\%$) and the capacitors ($23.0\%$). Overall, nearly half of the losses come from passive components, about one quarter from the transistors and one quarter from the rest of the circuit. Despite this, both the simulation and the analytical model indicate a highly efficient converter.
 
 
 
