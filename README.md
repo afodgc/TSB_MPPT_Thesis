@@ -6,12 +6,20 @@ Thesis PDF file: [Link](./Latex/Thesis/Main_Document.pdf)
 
 Thesis summary PDF file: [Link](./Latex/IEEE_summary/summary.pdf)
 
-Some simulations ready to be used: [Link](https://github.com/afodgc/Simulations_tese_mppt)
-
 ## Extra
 The folder \Extra contains some datasheets, small tutorials and Ltspice results. Not important.  
 
-PIC2 was the course where this work started. The information in this document is similar to the one presented in chapter 3 of the final thesis. However, some errors can be found.
+## Related repositories
 
-PIC2 repo: [Link](https://github.com/afodgc/PIC2.git)
+This work is part of Afonso Coelho’s master's thesis and the PIC2 course at Instituto Superior Técnico. The related documents are available below:
+
+- [Firmware](https://github.com/afodgc/MPPT_V1.2_firmware)
+- [Configuration APP](https://github.com/afodgc/MPPT_app)
+- [Simulations](https://github.com/afodgc/Simulations_tese_mppt)
+- [PCB & Schematic](https://github.com/afodgc/MPPT_V1-2_PCB)
+- [Master thesis](https://github.com/afodgc/PIC2)
+    - [PIC2 project](https://github.com/afodgc/TSB_MPPT_Thesis)
+
+> [!WARNING]
+> This repository should be used with caution. I am not responsible for any problems arising from its use.
 
