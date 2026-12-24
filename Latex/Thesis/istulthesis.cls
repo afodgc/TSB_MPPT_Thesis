@@ -434,8 +434,6 @@
         \vspace*{1cm}
     }
 }{
-    \clearpage
-    \thispagestyle{empty}
     \cleardoublepage
 }
 

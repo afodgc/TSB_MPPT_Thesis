@@ -53,6 +53,13 @@
 % PAGE NUMBERING FOR INDEXING MATTER in ROMAN
 \pagenumbering{roman}
 \thispagestyle{fancy}
+% Blank pages inserted by \cleardoublepage use the empty style, which hides
+% the Roman number. Keep the current style on those pages until Arabic numbering.
+\makeatletter
+\let\thesis@cleardoublepage\cleardoublepage
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside \ifodd\c@page\else
+    \hbox{}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
 \baselineskip 18pt % line spacing: -12pt for single spacing
 %               -18pt for 1 1/2 spacing
 %               -24pt for double spacing 
@@ -60,6 +67,8 @@
 % -----------------------------------------------------------------------------
 
 I declare that this document is an original work of my own authorship and that it fulfills all the requirements of the Code of Conduct and Good Practices of the Universidade de Lisboa.
+
+\cleardoublepage
 
 \newpage
 
@@ -71,7 +80,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 
 
 
-\clearpage
+\cleardoublepage
 
 % -----------------------------------------------------------------------------
 \pdfbookmark[0]{Acknowledgments}{Acknowledgments}
@@ -97,8 +106,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 \begin{keywords}
   \input{./Chapters/Abstract/EN-KeyWords.tex}
 \end{keywords}
-\clearpage
-\thispagestyle{empty}
+\cleardoublepage
 
 % O RESUMO
 \acresetall
@@ -109,8 +117,7 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 \begin{palavraschave}
   \input{./Chapters/Abstract/PT-PalavrasChave.tex}
 \end{palavraschave}
-\clearpage
-\thispagestyle{empty}
+\cleardoublepage
 
 % -----------------------------------------------------------------------------
 % This is required for the Fancy Chapters with minitoc
@@ -175,6 +182,9 @@ I declare that generative Artificial Intelligence (AI) and AI-assisted tools wer
 % -----------------------------------------------------------------------------
 % PAGE NUMBERING FOR DOCUMENT MATTER in ARABIC
 % Pages number is starting with arabic style. Until here were on roman mode
+\makeatletter
+\let\cleardoublepage\thesis@cleardoublepage
+\makeatother
 \setcounter{page}{1} \pagenumbering{arabic}
 \baselineskip 18pt
 
